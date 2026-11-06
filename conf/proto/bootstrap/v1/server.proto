@@ -100,6 +100,13 @@ message Server {
     TLS tls = 3;
     // 中间件配置，按字段顺序注册。
     Middleware middleware = 4;
+    // 启用 pprof 诊断端点（/debug/pprof 及其子路径）。默认关闭。
+    // 开启时 handler 显式注册到本 server 的 mux 上，不经
+    // http.DefaultServeMux；关闭时路由不注册，未命中即 404，
+    // 不存在 kratos-bootstrap 那类 fallback 通路。生产环境慎开。
+    optional bool enable_pprof = 5 [
+      json_name = "enablePprof"
+    ];
   }
 
   // HTTP/3 (QUIC) 传输层。

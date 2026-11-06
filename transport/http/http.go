@@ -19,6 +19,7 @@ import (
 	"fmt"
 	"net"
 	"net/http"
+	"net/http/pprof"
 	"time"
 
 	tokenbucket "github.com/tx7do/go-wind-plugins/ratelimit/tokenbucket"
@@ -94,12 +95,43 @@ func newBuilder(cfg *v1.Server) (transport.Server, error) {
 		applyMiddleware(srv, mw)
 	}
 
+	// pprof 诊断端点：默认关闭，仅在配置显式开启时注册。
+	// handler 挂在本 server 自建的 mux 上，不经 http.DefaultServeMux；
+	// 关闭时路由不注册，请求未命中即 404。
+	if httpCfg.GetEnablePprof() {
+		registerPprof(srv)
+	}
+
 	// Invoke all registered setup callbacks (middleware + routes).
 	for _, setup := range serverSetups {
 		setup(srv)
 	}
 
 	return srv, nil
+}
+
+// registerPprof 把 pprof 诊断端点注册到 server 路由上（enable_pprof=true 时）。
+//
+// 与 kratos-bootstrap 的教训相对：这里显式注册到自建 mux，不经
+// http.DefaultServeMux（net/http/pprof 包 init() 虽然也会向 DefaultServeMux
+// 注册，但 wind 的 mux 未命中路由按标准语义返回 404，不会 fallback，
+// DefaultServeMux 上的 handler 因此不可达）。关闭（默认）时完全不注册。
+// 端点暴露进程内存/堆栈/CPU profile，生产环境应按需开启并配合网络层限制。
+func registerPprof(srv *Server) {
+	srv.GET("/debug/pprof", pprof.Index)
+	srv.GET("/debug/pprof/", pprof.Index)
+
+	srv.GET("/debug/cmdline", pprof.Cmdline)
+	srv.GET("/debug/profile", pprof.Profile)
+	srv.GET("/debug/symbol", pprof.Symbol)
+	srv.GET("/debug/trace", pprof.Trace)
+
+	srv.GET("/debug/allocs", pprof.Handler("allocs").ServeHTTP)
+	srv.GET("/debug/block", pprof.Handler("block").ServeHTTP)
+	srv.GET("/debug/goroutine", pprof.Handler("goroutine").ServeHTTP)
+	srv.GET("/debug/heap", pprof.Handler("heap").ServeHTTP)
+	srv.GET("/debug/mutex", pprof.Handler("mutex").ServeHTTP)
+	srv.GET("/debug/threadcreate", pprof.Handler("threadcreate").ServeHTTP)
 }
 
 // applyMiddleware reads the declarative middleware config and registers each

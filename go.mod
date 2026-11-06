@@ -5,7 +5,7 @@ go 1.26.3
 require (
 	github.com/spf13/cobra v1.10.2
 	github.com/tx7do/go-wind v0.0.3
-	github.com/tx7do/go-wind-bootstrap/conf v0.0.0
+	github.com/tx7do/go-wind-bootstrap/conf v0.0.1
 	github.com/tx7do/go-wind-plugins/registry v0.0.1
 	google.golang.org/protobuf v1.36.11
 	sigs.k8s.io/yaml v1.6.0
