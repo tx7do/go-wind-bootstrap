@@ -338,6 +338,10 @@ graph TB
 | Milvus (vector) | `milvus` | `database/milvus` ✅ |
 | Neo4j (graph) | `neo4j` | `database/neo4j` ✅ |
 | Weaviate (vector) | `weaviate` | `database/weaviate` ✅ |
+| Chroma (vector) | `chroma` | `database/chroma` ✅ |
+| Meilisearch (search) | `meilisearch` | `database/meilisearch` ✅ |
+| Typesense (search) | `typesense` | `database/typesense` ✅ |
+| NebulaGraph (graph) | `nebula` | `database/nebula` ✅ |
 | Ent | — | `database/ent` (generic Helper, not SPI-registered) |
 
 > Relational/document/search engines gain vector search support with the go-crud upgrade (the `go-crud/vector` contract: GORM+pgvector, Elasticsearch knn, OpenSearch knn, MongoDB Atlas `$vectorSearch`, ClickHouse/Doris distance functions).

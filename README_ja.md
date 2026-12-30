@@ -338,6 +338,10 @@ graph TB
 | Milvus（ベクトル） | `milvus` | `database/milvus` ✅ |
 | Neo4j（グラフ） | `neo4j` | `database/neo4j` ✅ |
 | Weaviate（ベクトル） | `weaviate` | `database/weaviate` ✅ |
+| Chroma（ベクトル） | `chroma` | `database/chroma` ✅ |
+| Meilisearch（検索） | `meilisearch` | `database/meilisearch` ✅ |
+| Typesense（検索） | `typesense` | `database/typesense` ✅ |
+| NebulaGraph（グラフ） | `nebula` | `database/nebula` ✅ |
 | Ent | — | `database/ent`（ジェネリック Helper、SPI 非登録） |
 
 > リレーショナル/ドキュメント/検索エンジンは go-crud のアップグレードによりベクトル検索に対応（`go-crud/vector` 契約：GORM+pgvector、Elasticsearch knn、OpenSearch knn、MongoDB Atlas `$vectorSearch`、ClickHouse/Doris 距離関数）。

@@ -154,6 +154,47 @@ message Database {
     map<string, string> headers = 4; // 自定义请求头
   }
 
+  // Meilisearch 配置。
+  message Meilisearch {
+    string host = 1;                // 服务地址（含 scheme），例如 "http://127.0.0.1:7700"
+    string api_key = 2;             // API Key（master key 或受限 key）
+    string primary_key = 3;         // 模块级默认文档主键字段名（默认 "id"）
+    optional bool wait_for_write = 10;      // 写入是否等待任务终态（默认 true）
+    int32 wait_interval_millis = 11;        // 任务轮询间隔（毫秒，默认 50）
+    int32 wait_timeout_seconds = 12;        // 等待任务终态超时（秒，默认 30）
+  }
+
+  // Typesense 配置。
+  message Typesense {
+    string host = 1;                // 服务地址（含 scheme；单节点模式），例如 "http://127.0.0.1:8108"
+    string nearest_node = 2;        // 就近节点地址
+    repeated string nodes = 3;      // 多节点地址列表（集群模式；与 host 互斥，优先 nodes）
+    string api_key = 4;             // API Key
+    int32 num_retries = 10;                 // 请求重试次数
+    int32 retry_interval_millis = 11;       // 重试间隔（毫秒）
+    int32 healthcheck_interval_seconds = 12; // 节点健康检查间隔（秒）
+    int32 connection_timeout_seconds = 13;  // 连接超时（秒）
+  }
+
+  // Chroma 配置。
+  message Chroma {
+    string host = 1;                // 服务地址（含 scheme），例如 "http://127.0.0.1:8000"
+    string api_key = 2;             // Bearer API Key
+    string tenant = 3;              // 工作租户（默认 "default_tenant"）
+    string database = 4;            // 工作数据库（默认 "default_database"）
+    int32 timeout_seconds = 10;     // 请求超时（秒）
+  }
+
+  // NebulaGraph 配置。
+  message Nebula {
+    repeated string hosts = 1;      // 服务地址列表，例如 ["127.0.0.1:9669"]
+    string username = 2;            // 用户名
+    string password = 3;            // 密码
+    string space = 4;               // 工作图空间
+    int32 timeout_seconds = 10;     // 连接/读超时（秒）
+    int32 max_conn_pool_size = 11;  // 连接池上限
+  }
+
   optional SQL sql = 1;
   optional MongoDB mongodb = 2;
   optional ClickHouse clickhouse = 3;
@@ -166,4 +207,8 @@ message Database {
   optional Milvus milvus = 10;
   optional Neo4j neo4j = 11;
   optional Weaviate weaviate = 12;
+  optional Meilisearch meilisearch = 13;
+  optional Typesense typesense = 14;
+  optional Chroma chroma = 15;
+  optional Nebula nebula = 16;
 }

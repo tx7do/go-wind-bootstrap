@@ -1,0 +1,20 @@
+# 由 protoc-gen-fieldmap 生成字段映射，调整规则后重新生成（见 toolkit/protoc-gen-fieldmap）。
+output:
+  file: database/nebula/mapping.gen.go
+  package: nebula
+imports:
+  nebulaCrud: github.com/tx7do/go-crud/nebula
+  v1: github.com/tx7do/go-wind-bootstrap/conf/gen/go/bootstrap/v1
+message:
+  proto: bootstrap/v1/database.proto
+  type: Database.Nebula
+  func: MapNebulaOptions
+  target_type: nebulaCrud.Option
+  target_qualifier: nebulaCrud
+  fields:
+    hosts: { target: WithHostAddresses }
+    username: { target: WithUsername }
+    password: { target: WithPassword }
+    space: { target: WithSpace }
+    timeout_seconds: { target: WithTimeout, cast: seconds }
+    max_conn_pool_size: { target: WithMaxConnPoolSize, cast: int, guard: positive }

@@ -1,0 +1,19 @@
+# 由 protoc-gen-fieldmap 生成字段映射，调整规则后重新生成（见 toolkit/protoc-gen-fieldmap）。
+output:
+  file: database/chroma/mapping.gen.go
+  package: chroma
+imports:
+  chromaCrud: github.com/tx7do/go-crud/chroma
+  v1: github.com/tx7do/go-wind-bootstrap/conf/gen/go/bootstrap/v1
+message:
+  proto: bootstrap/v1/database.proto
+  type: Database.Chroma
+  func: MapChromaOptions
+  target_type: chromaCrud.Option
+  target_qualifier: chromaCrud
+  fields:
+    host: { target: WithHost }
+    api_key: { target: WithAPIKey }
+    tenant: { target: WithTenant }
+    database: { target: WithDatabase }
+    timeout_seconds: { target: WithTimeout, cast: seconds }

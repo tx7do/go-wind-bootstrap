@@ -167,4 +167,8 @@ const (
 	DatabaseTypeMilvus        = "milvus"
 	DatabaseTypeNeo4j         = "neo4j"
 	DatabaseTypeWeaviate      = "weaviate"
+	DatabaseTypeMeilisearch   = "meilisearch"
+	DatabaseTypeTypesense     = "typesense"
+	DatabaseTypeChroma        = "chroma"
+	DatabaseTypeNebula        = "nebula"
 )

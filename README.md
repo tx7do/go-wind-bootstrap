@@ -372,6 +372,10 @@ graph TB
 | Milvus（向量） | `milvus` | `database/milvus` ✅ |
 | Neo4j（图） | `neo4j` | `database/neo4j` ✅ |
 | Weaviate（向量） | `weaviate` | `database/weaviate` ✅ |
+| Chroma（向量） | `chroma` | `database/chroma` ✅ |
+| Meilisearch（搜索） | `meilisearch` | `database/meilisearch` ✅ |
+| Typesense（搜索） | `typesense` | `database/typesense` ✅ |
+| NebulaGraph（图） | `nebula` | `database/nebula` ✅ |
 | Ent | — | `database/ent`（泛型 Helper，非 SPI 注册） |
 
 > 关系型/文档型/搜索型引擎升级 go-crud 后同步获得向量检索能力（`go-crud/vector` 契约：GORM+pgvector、Elasticsearch knn、OpenSearch knn、MongoDB Atlas `$vectorSearch`、ClickHouse/Doris 距离函数）。

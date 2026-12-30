@@ -36,6 +36,10 @@ type Database struct {
 	Milvus        *Database_Milvus        `protobuf:"bytes,10,opt,name=milvus,proto3,oneof" json:"milvus,omitempty"`
 	Neo4J         *Database_Neo4J         `protobuf:"bytes,11,opt,name=neo4j,proto3,oneof" json:"neo4j,omitempty"`
 	Weaviate      *Database_Weaviate      `protobuf:"bytes,12,opt,name=weaviate,proto3,oneof" json:"weaviate,omitempty"`
+	Meilisearch   *Database_Meilisearch   `protobuf:"bytes,13,opt,name=meilisearch,proto3,oneof" json:"meilisearch,omitempty"`
+	Typesense     *Database_Typesense     `protobuf:"bytes,14,opt,name=typesense,proto3,oneof" json:"typesense,omitempty"`
+	Chroma        *Database_Chroma        `protobuf:"bytes,15,opt,name=chroma,proto3,oneof" json:"chroma,omitempty"`
+	Nebula        *Database_Nebula        `protobuf:"bytes,16,opt,name=nebula,proto3,oneof" json:"nebula,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -150,6 +154,34 @@ func (x *Database) GetNeo4J() *Database_Neo4J {
 func (x *Database) GetWeaviate() *Database_Weaviate {
 	if x != nil {
 		return x.Weaviate
+	}
+	return nil
+}
+
+func (x *Database) GetMeilisearch() *Database_Meilisearch {
+	if x != nil {
+		return x.Meilisearch
+	}
+	return nil
+}
+
+func (x *Database) GetTypesense() *Database_Typesense {
+	if x != nil {
+		return x.Typesense
+	}
+	return nil
+}
+
+func (x *Database) GetChroma() *Database_Chroma {
+	if x != nil {
+		return x.Chroma
+	}
+	return nil
+}
+
+func (x *Database) GetNebula() *Database_Nebula {
+	if x != nil {
+		return x.Nebula
 	}
 	return nil
 }
@@ -1368,11 +1400,359 @@ func (x *Database_Weaviate) GetHeaders() map[string]string {
 	return nil
 }
 
+// Meilisearch 配置。
+type Database_Meilisearch struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	Host               string                 `protobuf:"bytes,1,opt,name=host,proto3" json:"host,omitempty"`                                                           // 服务地址（含 scheme），例如 "http://127.0.0.1:7700"
+	ApiKey             string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`                                         // API Key（master key 或受限 key）
+	PrimaryKey         string                 `protobuf:"bytes,3,opt,name=primary_key,json=primaryKey,proto3" json:"primary_key,omitempty"`                             // 模块级默认文档主键字段名（默认 "id"）
+	WaitForWrite       *bool                  `protobuf:"varint,10,opt,name=wait_for_write,json=waitForWrite,proto3,oneof" json:"wait_for_write,omitempty"`             // 写入是否等待任务终态（默认 true）
+	WaitIntervalMillis int32                  `protobuf:"varint,11,opt,name=wait_interval_millis,json=waitIntervalMillis,proto3" json:"wait_interval_millis,omitempty"` // 任务轮询间隔（毫秒，默认 50）
+	WaitTimeoutSeconds int32                  `protobuf:"varint,12,opt,name=wait_timeout_seconds,json=waitTimeoutSeconds,proto3" json:"wait_timeout_seconds,omitempty"` // 等待任务终态超时（秒，默认 30）
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *Database_Meilisearch) Reset() {
+	*x = Database_Meilisearch{}
+	mi := &file_bootstrap_v1_database_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Database_Meilisearch) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Database_Meilisearch) ProtoMessage() {}
+
+func (x *Database_Meilisearch) ProtoReflect() protoreflect.Message {
+	mi := &file_bootstrap_v1_database_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Database_Meilisearch.ProtoReflect.Descriptor instead.
+func (*Database_Meilisearch) Descriptor() ([]byte, []int) {
+	return file_bootstrap_v1_database_proto_rawDescGZIP(), []int{0, 12}
+}
+
+func (x *Database_Meilisearch) GetHost() string {
+	if x != nil {
+		return x.Host
+	}
+	return ""
+}
+
+func (x *Database_Meilisearch) GetApiKey() string {
+	if x != nil {
+		return x.ApiKey
+	}
+	return ""
+}
+
+func (x *Database_Meilisearch) GetPrimaryKey() string {
+	if x != nil {
+		return x.PrimaryKey
+	}
+	return ""
+}
+
+func (x *Database_Meilisearch) GetWaitForWrite() bool {
+	if x != nil && x.WaitForWrite != nil {
+		return *x.WaitForWrite
+	}
+	return false
+}
+
+func (x *Database_Meilisearch) GetWaitIntervalMillis() int32 {
+	if x != nil {
+		return x.WaitIntervalMillis
+	}
+	return 0
+}
+
+func (x *Database_Meilisearch) GetWaitTimeoutSeconds() int32 {
+	if x != nil {
+		return x.WaitTimeoutSeconds
+	}
+	return 0
+}
+
+// Typesense 配置。
+type Database_Typesense struct {
+	state                      protoimpl.MessageState `protogen:"open.v1"`
+	Host                       string                 `protobuf:"bytes,1,opt,name=host,proto3" json:"host,omitempty"`                                                                                   // 服务地址（含 scheme；单节点模式），例如 "http://127.0.0.1:8108"
+	NearestNode                string                 `protobuf:"bytes,2,opt,name=nearest_node,json=nearestNode,proto3" json:"nearest_node,omitempty"`                                                  // 就近节点地址
+	Nodes                      []string               `protobuf:"bytes,3,rep,name=nodes,proto3" json:"nodes,omitempty"`                                                                                 // 多节点地址列表（集群模式；与 host 互斥，优先 nodes）
+	ApiKey                     string                 `protobuf:"bytes,4,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`                                                                 // API Key
+	NumRetries                 int32                  `protobuf:"varint,10,opt,name=num_retries,json=numRetries,proto3" json:"num_retries,omitempty"`                                                   // 请求重试次数
+	RetryIntervalMillis        int32                  `protobuf:"varint,11,opt,name=retry_interval_millis,json=retryIntervalMillis,proto3" json:"retry_interval_millis,omitempty"`                      // 重试间隔（毫秒）
+	HealthcheckIntervalSeconds int32                  `protobuf:"varint,12,opt,name=healthcheck_interval_seconds,json=healthcheckIntervalSeconds,proto3" json:"healthcheck_interval_seconds,omitempty"` // 节点健康检查间隔（秒）
+	ConnectionTimeoutSeconds   int32                  `protobuf:"varint,13,opt,name=connection_timeout_seconds,json=connectionTimeoutSeconds,proto3" json:"connection_timeout_seconds,omitempty"`       // 连接超时（秒）
+	unknownFields              protoimpl.UnknownFields
+	sizeCache                  protoimpl.SizeCache
+}
+
+func (x *Database_Typesense) Reset() {
+	*x = Database_Typesense{}
+	mi := &file_bootstrap_v1_database_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Database_Typesense) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Database_Typesense) ProtoMessage() {}
+
+func (x *Database_Typesense) ProtoReflect() protoreflect.Message {
+	mi := &file_bootstrap_v1_database_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Database_Typesense.ProtoReflect.Descriptor instead.
+func (*Database_Typesense) Descriptor() ([]byte, []int) {
+	return file_bootstrap_v1_database_proto_rawDescGZIP(), []int{0, 13}
+}
+
+func (x *Database_Typesense) GetHost() string {
+	if x != nil {
+		return x.Host
+	}
+	return ""
+}
+
+func (x *Database_Typesense) GetNearestNode() string {
+	if x != nil {
+		return x.NearestNode
+	}
+	return ""
+}
+
+func (x *Database_Typesense) GetNodes() []string {
+	if x != nil {
+		return x.Nodes
+	}
+	return nil
+}
+
+func (x *Database_Typesense) GetApiKey() string {
+	if x != nil {
+		return x.ApiKey
+	}
+	return ""
+}
+
+func (x *Database_Typesense) GetNumRetries() int32 {
+	if x != nil {
+		return x.NumRetries
+	}
+	return 0
+}
+
+func (x *Database_Typesense) GetRetryIntervalMillis() int32 {
+	if x != nil {
+		return x.RetryIntervalMillis
+	}
+	return 0
+}
+
+func (x *Database_Typesense) GetHealthcheckIntervalSeconds() int32 {
+	if x != nil {
+		return x.HealthcheckIntervalSeconds
+	}
+	return 0
+}
+
+func (x *Database_Typesense) GetConnectionTimeoutSeconds() int32 {
+	if x != nil {
+		return x.ConnectionTimeoutSeconds
+	}
+	return 0
+}
+
+// Chroma 配置。
+type Database_Chroma struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Host           string                 `protobuf:"bytes,1,opt,name=host,proto3" json:"host,omitempty"`                                             // 服务地址（含 scheme），例如 "http://127.0.0.1:8000"
+	ApiKey         string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`                           // Bearer API Key
+	Tenant         string                 `protobuf:"bytes,3,opt,name=tenant,proto3" json:"tenant,omitempty"`                                         // 工作租户（默认 "default_tenant"）
+	Database       string                 `protobuf:"bytes,4,opt,name=database,proto3" json:"database,omitempty"`                                     // 工作数据库（默认 "default_database"）
+	TimeoutSeconds int32                  `protobuf:"varint,10,opt,name=timeout_seconds,json=timeoutSeconds,proto3" json:"timeout_seconds,omitempty"` // 请求超时（秒）
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *Database_Chroma) Reset() {
+	*x = Database_Chroma{}
+	mi := &file_bootstrap_v1_database_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Database_Chroma) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Database_Chroma) ProtoMessage() {}
+
+func (x *Database_Chroma) ProtoReflect() protoreflect.Message {
+	mi := &file_bootstrap_v1_database_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Database_Chroma.ProtoReflect.Descriptor instead.
+func (*Database_Chroma) Descriptor() ([]byte, []int) {
+	return file_bootstrap_v1_database_proto_rawDescGZIP(), []int{0, 14}
+}
+
+func (x *Database_Chroma) GetHost() string {
+	if x != nil {
+		return x.Host
+	}
+	return ""
+}
+
+func (x *Database_Chroma) GetApiKey() string {
+	if x != nil {
+		return x.ApiKey
+	}
+	return ""
+}
+
+func (x *Database_Chroma) GetTenant() string {
+	if x != nil {
+		return x.Tenant
+	}
+	return ""
+}
+
+func (x *Database_Chroma) GetDatabase() string {
+	if x != nil {
+		return x.Database
+	}
+	return ""
+}
+
+func (x *Database_Chroma) GetTimeoutSeconds() int32 {
+	if x != nil {
+		return x.TimeoutSeconds
+	}
+	return 0
+}
+
+// NebulaGraph 配置。
+type Database_Nebula struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	Hosts           []string               `protobuf:"bytes,1,rep,name=hosts,proto3" json:"hosts,omitempty"`                                                  // 服务地址列表，例如 ["127.0.0.1:9669"]
+	Username        string                 `protobuf:"bytes,2,opt,name=username,proto3" json:"username,omitempty"`                                            // 用户名
+	Password        string                 `protobuf:"bytes,3,opt,name=password,proto3" json:"password,omitempty"`                                            // 密码
+	Space           string                 `protobuf:"bytes,4,opt,name=space,proto3" json:"space,omitempty"`                                                  // 工作图空间
+	TimeoutSeconds  int32                  `protobuf:"varint,10,opt,name=timeout_seconds,json=timeoutSeconds,proto3" json:"timeout_seconds,omitempty"`        // 连接/读超时（秒）
+	MaxConnPoolSize int32                  `protobuf:"varint,11,opt,name=max_conn_pool_size,json=maxConnPoolSize,proto3" json:"max_conn_pool_size,omitempty"` // 连接池上限
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *Database_Nebula) Reset() {
+	*x = Database_Nebula{}
+	mi := &file_bootstrap_v1_database_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Database_Nebula) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Database_Nebula) ProtoMessage() {}
+
+func (x *Database_Nebula) ProtoReflect() protoreflect.Message {
+	mi := &file_bootstrap_v1_database_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Database_Nebula.ProtoReflect.Descriptor instead.
+func (*Database_Nebula) Descriptor() ([]byte, []int) {
+	return file_bootstrap_v1_database_proto_rawDescGZIP(), []int{0, 15}
+}
+
+func (x *Database_Nebula) GetHosts() []string {
+	if x != nil {
+		return x.Hosts
+	}
+	return nil
+}
+
+func (x *Database_Nebula) GetUsername() string {
+	if x != nil {
+		return x.Username
+	}
+	return ""
+}
+
+func (x *Database_Nebula) GetPassword() string {
+	if x != nil {
+		return x.Password
+	}
+	return ""
+}
+
+func (x *Database_Nebula) GetSpace() string {
+	if x != nil {
+		return x.Space
+	}
+	return ""
+}
+
+func (x *Database_Nebula) GetTimeoutSeconds() int32 {
+	if x != nil {
+		return x.TimeoutSeconds
+	}
+	return 0
+}
+
+func (x *Database_Nebula) GetMaxConnPoolSize() int32 {
+	if x != nil {
+		return x.MaxConnPoolSize
+	}
+	return 0
+}
+
 var File_bootstrap_v1_database_proto protoreflect.FileDescriptor
 
 const file_bootstrap_v1_database_proto_rawDesc = "" +
 	"\n" +
-	"\x1bbootstrap/v1/database.proto\x12\fbootstrap.v1\x1a\x16bootstrap/v1/tls.proto\"\xea%\n" +
+	"\x1bbootstrap/v1/database.proto\x12\fbootstrap.v1\x1a\x16bootstrap/v1/tls.proto\"\xc9/\n" +
 	"\bDatabase\x121\n" +
 	"\x03sql\x18\x01 \x01(\v2\x1a.bootstrap.v1.Database.SQLH\x00R\x03sql\x88\x01\x01\x12=\n" +
 	"\amongodb\x18\x02 \x01(\v2\x1e.bootstrap.v1.Database.MongoDBH\x01R\amongodb\x88\x01\x01\x12F\n" +
@@ -1391,7 +1771,11 @@ const file_bootstrap_v1_database_proto_rawDesc = "" +
 	" \x01(\v2\x1d.bootstrap.v1.Database.MilvusH\tR\x06milvus\x88\x01\x01\x127\n" +
 	"\x05neo4j\x18\v \x01(\v2\x1c.bootstrap.v1.Database.Neo4jH\n" +
 	"R\x05neo4j\x88\x01\x01\x12@\n" +
-	"\bweaviate\x18\f \x01(\v2\x1f.bootstrap.v1.Database.WeaviateH\vR\bweaviate\x88\x01\x01\x1a\xc4\x02\n" +
+	"\bweaviate\x18\f \x01(\v2\x1f.bootstrap.v1.Database.WeaviateH\vR\bweaviate\x88\x01\x01\x12I\n" +
+	"\vmeilisearch\x18\r \x01(\v2\".bootstrap.v1.Database.MeilisearchH\fR\vmeilisearch\x88\x01\x01\x12C\n" +
+	"\ttypesense\x18\x0e \x01(\v2 .bootstrap.v1.Database.TypesenseH\rR\ttypesense\x88\x01\x01\x12:\n" +
+	"\x06chroma\x18\x0f \x01(\v2\x1d.bootstrap.v1.Database.ChromaH\x0eR\x06chroma\x88\x01\x01\x12:\n" +
+	"\x06nebula\x18\x10 \x01(\v2\x1d.bootstrap.v1.Database.NebulaH\x0fR\x06nebula\x88\x01\x01\x1a\xc4\x02\n" +
 	"\x03SQL\x12\x16\n" +
 	"\x06driver\x18\x01 \x01(\tR\x06driver\x12\x16\n" +
 	"\x06source\x18\x02 \x01(\tR\x06source\x12\x18\n" +
@@ -1509,7 +1893,43 @@ const file_bootstrap_v1_database_proto_rawDesc = "" +
 	"\aheaders\x18\x04 \x03(\v2,.bootstrap.v1.Database.Weaviate.HeadersEntryR\aheaders\x1a:\n" +
 	"\fHeadersEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\x06\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a\xfd\x01\n" +
+	"\vMeilisearch\x12\x12\n" +
+	"\x04host\x18\x01 \x01(\tR\x04host\x12\x17\n" +
+	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\x1f\n" +
+	"\vprimary_key\x18\x03 \x01(\tR\n" +
+	"primaryKey\x12)\n" +
+	"\x0ewait_for_write\x18\n" +
+	" \x01(\bH\x00R\fwaitForWrite\x88\x01\x01\x120\n" +
+	"\x14wait_interval_millis\x18\v \x01(\x05R\x12waitIntervalMillis\x120\n" +
+	"\x14wait_timeout_seconds\x18\f \x01(\x05R\x12waitTimeoutSecondsB\x11\n" +
+	"\x0f_wait_for_write\x1a\xc6\x02\n" +
+	"\tTypesense\x12\x12\n" +
+	"\x04host\x18\x01 \x01(\tR\x04host\x12!\n" +
+	"\fnearest_node\x18\x02 \x01(\tR\vnearestNode\x12\x14\n" +
+	"\x05nodes\x18\x03 \x03(\tR\x05nodes\x12\x17\n" +
+	"\aapi_key\x18\x04 \x01(\tR\x06apiKey\x12\x1f\n" +
+	"\vnum_retries\x18\n" +
+	" \x01(\x05R\n" +
+	"numRetries\x122\n" +
+	"\x15retry_interval_millis\x18\v \x01(\x05R\x13retryIntervalMillis\x12@\n" +
+	"\x1chealthcheck_interval_seconds\x18\f \x01(\x05R\x1ahealthcheckIntervalSeconds\x12<\n" +
+	"\x1aconnection_timeout_seconds\x18\r \x01(\x05R\x18connectionTimeoutSeconds\x1a\x92\x01\n" +
+	"\x06Chroma\x12\x12\n" +
+	"\x04host\x18\x01 \x01(\tR\x04host\x12\x17\n" +
+	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\x16\n" +
+	"\x06tenant\x18\x03 \x01(\tR\x06tenant\x12\x1a\n" +
+	"\bdatabase\x18\x04 \x01(\tR\bdatabase\x12'\n" +
+	"\x0ftimeout_seconds\x18\n" +
+	" \x01(\x05R\x0etimeoutSeconds\x1a\xc2\x01\n" +
+	"\x06Nebula\x12\x14\n" +
+	"\x05hosts\x18\x01 \x03(\tR\x05hosts\x12\x1a\n" +
+	"\busername\x18\x02 \x01(\tR\busername\x12\x1a\n" +
+	"\bpassword\x18\x03 \x01(\tR\bpassword\x12\x14\n" +
+	"\x05space\x18\x04 \x01(\tR\x05space\x12'\n" +
+	"\x0ftimeout_seconds\x18\n" +
+	" \x01(\x05R\x0etimeoutSeconds\x12+\n" +
+	"\x12max_conn_pool_size\x18\v \x01(\x05R\x0fmaxConnPoolSizeB\x06\n" +
 	"\x04_sqlB\n" +
 	"\n" +
 	"\b_mongodbB\r\n" +
@@ -1523,7 +1943,12 @@ const file_bootstrap_v1_database_proto_rawDesc = "" +
 	"\a_qdrantB\t\n" +
 	"\a_milvusB\b\n" +
 	"\x06_neo4jB\v\n" +
-	"\t_weaviateB\xbb\x01\n" +
+	"\t_weaviateB\x0e\n" +
+	"\f_meilisearchB\f\n" +
+	"\n" +
+	"_typesenseB\t\n" +
+	"\a_chromaB\t\n" +
+	"\a_nebulaB\xbb\x01\n" +
 	"\x10com.bootstrap.v1B\rDatabaseProtoP\x01ZGgithub.com/tx7do/go-wind-bootstrap/conf/gen/go/bootstrap/v1;bootstrapv1\xa2\x02\x03BXX\xaa\x02\fBootstrap.V1\xca\x02\fBootstrap\\V1\xe2\x02\x18Bootstrap\\V1\\GPBMetadata\xea\x02\rBootstrap::V1b\x06proto3"
 
 var (
@@ -1538,7 +1963,7 @@ func file_bootstrap_v1_database_proto_rawDescGZIP() []byte {
 	return file_bootstrap_v1_database_proto_rawDescData
 }
 
-var file_bootstrap_v1_database_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
+var file_bootstrap_v1_database_proto_msgTypes = make([]protoimpl.MessageInfo, 18)
 var file_bootstrap_v1_database_proto_goTypes = []any{
 	(*Database)(nil),               // 0: bootstrap.v1.Database
 	(*Database_SQL)(nil),           // 1: bootstrap.v1.Database.SQL
@@ -1553,8 +1978,12 @@ var file_bootstrap_v1_database_proto_goTypes = []any{
 	(*Database_Milvus)(nil),        // 10: bootstrap.v1.Database.Milvus
 	(*Database_Neo4J)(nil),         // 11: bootstrap.v1.Database.Neo4j
 	(*Database_Weaviate)(nil),      // 12: bootstrap.v1.Database.Weaviate
-	nil,                            // 13: bootstrap.v1.Database.Weaviate.HeadersEntry
-	(*TLS)(nil),                    // 14: bootstrap.v1.TLS
+	(*Database_Meilisearch)(nil),   // 13: bootstrap.v1.Database.Meilisearch
+	(*Database_Typesense)(nil),     // 14: bootstrap.v1.Database.Typesense
+	(*Database_Chroma)(nil),        // 15: bootstrap.v1.Database.Chroma
+	(*Database_Nebula)(nil),        // 16: bootstrap.v1.Database.Nebula
+	nil,                            // 17: bootstrap.v1.Database.Weaviate.HeadersEntry
+	(*TLS)(nil),                    // 18: bootstrap.v1.TLS
 }
 var file_bootstrap_v1_database_proto_depIdxs = []int32{
 	1,  // 0: bootstrap.v1.Database.sql:type_name -> bootstrap.v1.Database.SQL
@@ -1569,13 +1998,17 @@ var file_bootstrap_v1_database_proto_depIdxs = []int32{
 	10, // 9: bootstrap.v1.Database.milvus:type_name -> bootstrap.v1.Database.Milvus
 	11, // 10: bootstrap.v1.Database.neo4j:type_name -> bootstrap.v1.Database.Neo4j
 	12, // 11: bootstrap.v1.Database.weaviate:type_name -> bootstrap.v1.Database.Weaviate
-	14, // 12: bootstrap.v1.Database.Qdrant.tls:type_name -> bootstrap.v1.TLS
-	13, // 13: bootstrap.v1.Database.Weaviate.headers:type_name -> bootstrap.v1.Database.Weaviate.HeadersEntry
-	14, // [14:14] is the sub-list for method output_type
-	14, // [14:14] is the sub-list for method input_type
-	14, // [14:14] is the sub-list for extension type_name
-	14, // [14:14] is the sub-list for extension extendee
-	0,  // [0:14] is the sub-list for field type_name
+	13, // 12: bootstrap.v1.Database.meilisearch:type_name -> bootstrap.v1.Database.Meilisearch
+	14, // 13: bootstrap.v1.Database.typesense:type_name -> bootstrap.v1.Database.Typesense
+	15, // 14: bootstrap.v1.Database.chroma:type_name -> bootstrap.v1.Database.Chroma
+	16, // 15: bootstrap.v1.Database.nebula:type_name -> bootstrap.v1.Database.Nebula
+	18, // 16: bootstrap.v1.Database.Qdrant.tls:type_name -> bootstrap.v1.TLS
+	17, // 17: bootstrap.v1.Database.Weaviate.headers:type_name -> bootstrap.v1.Database.Weaviate.HeadersEntry
+	18, // [18:18] is the sub-list for method output_type
+	18, // [18:18] is the sub-list for method input_type
+	18, // [18:18] is the sub-list for extension type_name
+	18, // [18:18] is the sub-list for extension extendee
+	0,  // [0:18] is the sub-list for field type_name
 }
 
 func init() { file_bootstrap_v1_database_proto_init() }
@@ -1585,13 +2018,14 @@ func file_bootstrap_v1_database_proto_init() {
 	}
 	file_bootstrap_v1_tls_proto_init()
 	file_bootstrap_v1_database_proto_msgTypes[0].OneofWrappers = []any{}
+	file_bootstrap_v1_database_proto_msgTypes[13].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_bootstrap_v1_database_proto_rawDesc), len(file_bootstrap_v1_database_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   14,
+			NumMessages:   18,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

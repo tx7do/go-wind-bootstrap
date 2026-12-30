@@ -102,6 +102,34 @@ func resolveDatabase(ctx context.Context, cfg *v1.Database) (map[string]any, fun
 		}
 		fields = append(fields, field{name: DatabaseTypeWeaviate, builder: b})
 	}
+	if cfg.GetMeilisearch() != nil {
+		b, err := getDatabaseBuilder(DatabaseTypeMeilisearch)
+		if err != nil {
+			return nil, nil, err
+		}
+		fields = append(fields, field{name: DatabaseTypeMeilisearch, builder: b})
+	}
+	if cfg.GetTypesense() != nil {
+		b, err := getDatabaseBuilder(DatabaseTypeTypesense)
+		if err != nil {
+			return nil, nil, err
+		}
+		fields = append(fields, field{name: DatabaseTypeTypesense, builder: b})
+	}
+	if cfg.GetChroma() != nil {
+		b, err := getDatabaseBuilder(DatabaseTypeChroma)
+		if err != nil {
+			return nil, nil, err
+		}
+		fields = append(fields, field{name: DatabaseTypeChroma, builder: b})
+	}
+	if cfg.GetNebula() != nil {
+		b, err := getDatabaseBuilder(DatabaseTypeNebula)
+		if err != nil {
+			return nil, nil, err
+		}
+		fields = append(fields, field{name: DatabaseTypeNebula, builder: b})
+	}
 
 	if len(fields) == 0 {
 		return nil, nil, nil

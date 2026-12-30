@@ -1,0 +1,23 @@
+# 由 protoc-gen-fieldmap 生成字段映射，调整规则后重新生成（见 toolkit/protoc-gen-fieldmap）。
+# nodes 与 host 互斥且优先 nodes，保留在 client.go 手工段。
+output:
+  file: database/typesense/mapping.gen.go
+  package: typesense
+imports:
+  typesenseCrud: github.com/tx7do/go-crud/typesense
+  v1: github.com/tx7do/go-wind-bootstrap/conf/gen/go/bootstrap/v1
+message:
+  proto: bootstrap/v1/database.proto
+  type: Database.Typesense
+  func: MapTypesenseOptions
+  target_type: typesenseCrud.Option
+  target_qualifier: typesenseCrud
+  fields:
+    host: { skip: true }
+    nearest_node: { target: WithNearestNode }
+    nodes: { skip: true }
+    api_key: { target: WithAPIKey }
+    num_retries: { target: WithNumRetries, cast: int, guard: positive }
+    retry_interval_millis: { target: WithRetryInterval, cast: millis }
+    healthcheck_interval_seconds: { target: WithHealthcheckInterval, cast: seconds }
+    connection_timeout_seconds: { target: WithConnectionTimeout, cast: seconds }
