@@ -4,18 +4,18 @@
 
 # GoWind Bootstrap · 声明式应用引导框架
 
+**一份 Protobuf 风格的 YAML 声明全部应用拓扑，一次调用引导任意 go-wind 服务——零胶水代码**
+
+[![License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](./LICENSE)
+[![Go Version](https://img.shields.io/badge/Go-1.26+-00ADD8?style=flat-square&logo=Go)](https://go.dev/)
+[![Framework](https://img.shields.io/badge/Framework-go--wind-00ADD8?style=flat-square)](https://github.com/tx7do/go-wind)
+[![Config](https://img.shields.io/badge/Config-Protobuf-5A67D8?style=flat-square&logo=Protobuf)](https://protobuf.dev/)
+[![CLI](https://img.shields.io/badge/CLI-Cobra-26C6DA?style=flat-square)](https://github.com/spf13/cobra)
+[![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-brightgreen?style=flat-square)](https://makeapullrequest.com)
+
 [English](./README.md) | **中文** | [日本語](./README_ja.md)
 
 </div>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Go-1.22+-00ADD8?style=flat-square&logo=Go" alt="Go Version" />
-  <img src="https://img.shields.io/badge/Framework-go--wind-00ADD8?style=flat-square" alt="go-wind" />
-  <img src="https://img.shields.io/badge/Config-Protobuf-5A67D8?style=flat-square&logo=Protobuf" alt="Protobuf" />
-  <img src="https://img.shields.io/badge/CLI-Cobra-26C6DA?style=flat-square" alt="Cobra" />
-  <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="License" />
-  <img src="https://img.shields.io/badge/PRs-Welcome-brightgreen?style=flat-square" alt="PRs Welcome" />
-</p>
 
 ---
 
